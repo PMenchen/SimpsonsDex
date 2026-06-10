@@ -6,5 +6,6 @@
  */
 export const environment = {
   production: true,
-  apiUrl: 'https://simpsonsdex-api.onrender.com/api'
+  // apiUrl: 'https://simpsonsdex-api.onrender.com/api'
+  apiUrl: 'https://simpsonsdex-api-yk7x.onrender.com'
 };
