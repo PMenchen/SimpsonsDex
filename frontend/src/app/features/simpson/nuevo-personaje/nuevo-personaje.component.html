@@ -1,0 +1,100 @@
+<div class="modal-backdrop" (click)="onBackdropClick($event)">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2 class="modal-title">
+        <i class="fas fa-plus-circle me-2"></i>
+        Agregar Nuevo Personaje
+      </h2>
+      <button type="button" class="btn-close" (click)="cerrarModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <form [formGroup]="personajeForm" (ngSubmit)="onSubmit()">
+      <div class="modal-body">
+        <div class="form-group mb-3">
+          <label for="nombre" class="form-label">
+            <i class="fas fa-signature me-2"></i>Nombre
+          </label>
+          <input
+            type="text"
+            class="form-control"
+            id="nombre"
+            formControlName="nombre"
+            placeholder="Ej: Homer Simpson"
+            [class.is-invalid]="enviado && f['nombre'].errors">
+          <div class="invalid-feedback" *ngIf="enviado && f['nombre'].errors">
+            <div *ngIf="f['nombre'].errors['required']">El nombre es obligatorio</div>
+            <div *ngIf="f['nombre'].errors['minlength']">El nombre debe tener al menos 3 caracteres</div>
+          </div>
+        </div>
+
+        <div class="form-group mb-3">
+          <label for="tipo" class="form-label">
+            <i class="fas fa-tag me-2"></i>Tipo
+          </label>
+          <select
+            class="form-select"
+            id="tipo"
+            formControlName="tipo"
+            [class.is-invalid]="enviado && f['tipo'].errors">
+            <option value="">Selecciona un tipo</option>
+            <option *ngFor="let tipo of tipos" [value]="tipo">{{ tipo }}</option>
+          </select>
+          <div class="invalid-feedback" *ngIf="enviado && f['tipo'].errors">
+            <div *ngIf="f['tipo'].errors['required']">El tipo es obligatorio</div>
+          </div>
+        </div>
+
+        <div class="form-group mb-3">
+          <label for="color_pelo" class="form-label">
+            <i class="fas fa-palette me-2"></i>Color de pelo
+          </label>
+          <input
+            type="number"
+            class="form-control"
+            id="color_pelo"
+            formControlName="color_pelo"
+            placeholder="Ej: 0"
+            min="0"
+            [class.is-invalid]="enviado && f['color_pelo'].errors">
+          <div class="invalid-feedback" *ngIf="enviado && f['color_pelo'].errors">
+            <div *ngIf="f['color_pelo'].errors['required']">El color de pelo es obligatorio</div>
+            <div *ngIf="f['color_pelo'].errors['min']">
+              El color de pelo debe ser un numero valido
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group mb-3">
+          <label for="trabajo" class="form-label">
+            <i class="fas fa-briefcase me-2"></i>Trabajo
+          </label>
+          <input
+            type="text"
+            class="form-control"
+            id="trabajo"
+            formControlName="trabajo"
+            placeholder="Ej: Central Nuclear"
+            [class.is-invalid]="enviado && f['trabajo'].errors">
+          <div class="invalid-feedback" *ngIf="enviado && f['trabajo'].errors">
+            <div *ngIf="f['trabajo'].errors['required']">El trabajo es obligatorio</div>
+            <div *ngIf="f['trabajo'].errors['minlength']">
+              El trabajo debe tener al menos 3 caracteres
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="cerrarModal()">
+          <i class="fas fa-times me-2"></i>Cancelar
+        </button>
+        <button type="submit" class="btn btn-warning">
+          <i class="fas fa-save me-2"></i>Guardar Personaje
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

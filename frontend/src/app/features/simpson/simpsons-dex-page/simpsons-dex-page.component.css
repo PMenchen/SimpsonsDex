@@ -1,0 +1,26 @@
+.container {
+  max-width: 1200px;
+}
+
+h1 {
+  color: #f5b800;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, #f5b800 0%, #d89e00 100%);
+  border: none;
+  color: #1a1a1a;
+  box-shadow: 0 4px 6px rgba(245, 184, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-warning:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(245, 184, 0, 0.4);
+}
+
+.alert-info {
+  border-radius: 10px;
+  border-left: 4px solid #0dcaf0;
+}
